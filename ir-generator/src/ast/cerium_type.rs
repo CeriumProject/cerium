@@ -111,6 +111,7 @@ impl CeriumType {
             (CeriumType::U16, CeriumType::I16) => Ok(true),
             (CeriumType::Undefined(size), rhs) => Ok(*size == rhs.size(structs)?),
             (lhs, CeriumType::Any(size)) => Ok(lhs.size(structs)? == *size),
+            (CeriumType::Reference(box CeriumType::Undefined(_)), _) => Ok(true),
             (CeriumType::Reference(lhs), CeriumType::Reference(rhs)) => {
                 lhs.is_subtype_of(rhs.as_ref(), structs)
             }
