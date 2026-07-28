@@ -16,11 +16,11 @@ impl From<InvalidTurbofishType> for CompilerError {
 }
 
 impl FormatError for InvalidTurbofishType {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Generics Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!(
             "Turbofish can only be used on generic function pointers. Type '{0}' was given.",
             &self.r#type

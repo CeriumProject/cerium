@@ -16,11 +16,11 @@ impl From<IndexMustBeInteger> for CompilerError {
 }
 
 impl FormatError for IndexMustBeInteger {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Indexation Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         let index_type = &self.encountered;
         Cow::from(format!(
             "Index must be of integer type, not '{index_type}'."

@@ -32,7 +32,7 @@ impl Constant {
         }
         let mut sections = ctx.take_sections();
         sections.push(Section {
-            name: String::from(format!("§c_{0}", self.name.1.to_string())),
+            name: format!("§c_{0}", self.name.1),
             signature: None,
             body: vec![Instruction::Definition(self.name.1.to_string(), op)],
         });

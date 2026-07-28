@@ -15,11 +15,11 @@ impl From<InvalidCharLength> for CompilerError {
 }
 
 impl FormatError for InvalidCharLength {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Char Literal Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         let length = self.encountered;
         Cow::from(format!(
             "Char literals must have length 1. Has length {length}."

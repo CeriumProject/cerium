@@ -15,11 +15,11 @@ impl From<UnparseableNumber> for CompilerError {
 }
 
 impl FormatError for UnparseableNumber {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Parsing Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!("Unable to parse constant '{}'.", &self.number))
     }
 

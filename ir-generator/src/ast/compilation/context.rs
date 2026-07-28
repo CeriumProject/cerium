@@ -145,17 +145,17 @@ impl Context<'_> {
                 VarConfig::Scope => code,
                 VarConfig::Var(var_name, r#type) => vec![Instruction::Alloc(
                     var_name.to_string(),
-                    r#type.size(&self.structs)?,
+                    r#type.size(self.structs)?,
                     code,
                 )],
                 VarConfig::Param(param_name, r#type) => vec![Instruction::Param(
                     param_name.to_string(),
-                    r#type.size(&self.structs)?,
+                    r#type.size(self.structs)?,
                     code,
                 )],
                 VarConfig::Result(result_name, r#type) => vec![Instruction::Result(
                     result_name.to_string(),
-                    r#type.size(&self.structs)?,
+                    r#type.size(self.structs)?,
                     code,
                 )],
             };
@@ -178,17 +178,17 @@ impl Context<'_> {
                 VarConfig::Scope => code,
                 VarConfig::Var(var_name, r#type) => vec![Instruction::Alloc(
                     var_name.to_string(),
-                    r#type.size(&self.structs)?,
+                    r#type.size(self.structs)?,
                     code,
                 )],
                 VarConfig::Param(param_name, r#type) => vec![Instruction::Param(
                     param_name.to_string(),
-                    r#type.size(&self.structs)?,
+                    r#type.size(self.structs)?,
                     code,
                 )],
                 VarConfig::Result(result_name, r#type) => vec![Instruction::Result(
                     result_name.to_string(),
-                    r#type.size(&self.structs)?,
+                    r#type.size(self.structs)?,
                     code,
                 )],
             };

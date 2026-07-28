@@ -16,11 +16,11 @@ impl From<ValueNotInvocable> for CompilerError {
 }
 
 impl FormatError for ValueNotInvocable {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Invocation Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!(
             "Cannot invoke values of type '{}'. Must be function.",
             &self.r#type

@@ -16,11 +16,11 @@ impl From<UnexpectedTokenError> for CompilerError {
 }
 
 impl FormatError for UnexpectedTokenError {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Parsing Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!("Encountered unexpected token '{:?}'", &self.token))
     }
 

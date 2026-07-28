@@ -15,11 +15,11 @@ impl From<UnexpectedCharacterError> for CompilerError {
 }
 
 impl FormatError for UnexpectedCharacterError {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Lexing Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!(
             "Encountered unexpected character '{}'",
             &self.character

@@ -16,11 +16,11 @@ impl From<ConditionMustBeBool> for CompilerError {
 }
 
 impl FormatError for ConditionMustBeBool {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Type Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!(
             "Type of condition must be 'bool'. Encountered '{}'.",
             self.encountered_type

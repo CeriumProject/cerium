@@ -17,11 +17,11 @@ impl From<TypeAliasHasDifferentSize> for CompilerError {
 }
 
 impl FormatError for TypeAliasHasDifferentSize {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Aliasing Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         let src_type = &self.source.1;
         let dst_type = &self.target.1;
         Cow::from(format!(

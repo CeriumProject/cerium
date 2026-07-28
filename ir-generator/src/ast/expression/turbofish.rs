@@ -21,10 +21,7 @@ fn map_type(original: CeriumType, map: &HashMap<&Qualifier, &CeriumType>) -> Cer
         },
         CeriumType::Function(param_types, return_type) => {
             let param_types = param_types.into_iter().map(|p| map_type(p, map)).collect();
-            let return_type = match return_type {
-                Some(r#type) => Some(Box::new(map_type(*r#type, map))),
-                None => None,
-            };
+            let return_type = return_type.map(|r#type| Box::new(map_type(*r#type, map)));
             CeriumType::Function(param_types, return_type)
         }
         CeriumType::Reference(box inner) => CeriumType::Reference(Box::new(map_type(inner, map))),
@@ -60,13 +57,10 @@ fn apply_turbofish(
         .zip(generics.1.iter().map(|(_, g)| g))
         .collect::<HashMap<_, _>>();
     let function_params = function_params
-        .into_iter()
+        .iter()
         .map(|name| map_type(name.clone(), &map))
         .collect::<Vec<_>>();
-    let function_result = match function_result {
-        Some(function_result) => Some(Box::new(map_type(function_result.as_ref().clone(), &map))),
-        None => None,
-    };
+    let function_result = function_result.as_ref().map(|function_result| Box::new(map_type(function_result.as_ref().clone(), &map)));
     Ok(CeriumType::Reference(Box::new(CeriumType::Function(
         function_params,
         function_result,

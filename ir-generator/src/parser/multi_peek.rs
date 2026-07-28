@@ -47,7 +47,7 @@ pub trait IntoMultiPeek: Iterator + Sized {
 }
 
 impl<I: Iterator> IntoMultiPeek for I {
-    fn multi_peek(mut self) -> MultiPeek<Self> {
+    fn multi_peek(self) -> MultiPeek<Self> {
         MultiPeek::new(self)
     }
 }

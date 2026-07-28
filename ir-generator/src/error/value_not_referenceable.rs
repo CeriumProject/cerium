@@ -14,11 +14,11 @@ impl From<ValueNotReferenceable> for CompilerError {
 }
 
 impl FormatError for ValueNotReferenceable {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Referencing Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from("Value is not referenceable. Consider storing it in a variable.")
     }
 

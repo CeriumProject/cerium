@@ -16,11 +16,11 @@ impl From<CannotReadFieldsOnType> for CompilerError {
 }
 
 impl FormatError for CannotReadFieldsOnType {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Field Resolving Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!(
             "Can only access attributes on references to structs. Encountered value of type '{}'.",
             &self.r#type

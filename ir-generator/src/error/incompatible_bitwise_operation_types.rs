@@ -17,11 +17,11 @@ impl From<IncompatibleBitwiseOperationTypes> for CompilerError {
 }
 
 impl FormatError for IncompatibleBitwiseOperationTypes {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Operation Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!(
             "Operands for bitwise operations must be 'u16'. '{}' and '{}' were given.",
             &self.lhs.1, &self.rhs.1,

@@ -17,11 +17,11 @@ impl From<CannotCastType> for CompilerError {
 }
 
 impl FormatError for CannotCastType {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Casting Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         let from_type = &self.from.1;
         let to_type = &self.to.1;
         Cow::from(format!(

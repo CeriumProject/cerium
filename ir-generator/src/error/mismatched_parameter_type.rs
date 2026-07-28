@@ -17,11 +17,11 @@ impl From<MismatchedParameterType> for CompilerError {
 }
 
 impl FormatError for MismatchedParameterType {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Invocation Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         let expected = &self.expected;
         let supplied = &self.supplied;
         Cow::from(format!(

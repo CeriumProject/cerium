@@ -16,11 +16,11 @@ impl From<InvalidCounterType> for CompilerError {
 }
 
 impl FormatError for InvalidCounterType {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Invalid Counter Type")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         let index_type = &self.encountered;
         Cow::from(format!(
             "Counter must be of integer or pointer type, not '{index_type}'."

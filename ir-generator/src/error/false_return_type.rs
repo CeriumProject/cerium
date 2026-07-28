@@ -18,11 +18,11 @@ impl From<FalseReturnType> for CompilerError {
 }
 
 impl FormatError for FalseReturnType {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Wrong Return Type")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         let expected = self
             .expected
             .as_ref()

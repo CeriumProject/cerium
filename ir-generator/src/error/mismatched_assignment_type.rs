@@ -17,11 +17,11 @@ impl From<MismatchedAssignmentType> for CompilerError {
 }
 
 impl FormatError for MismatchedAssignmentType {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Assignment Type Mismatch")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         let dst = &self.destination.1;
         let src = &self.source.1;
         Cow::from(format!(

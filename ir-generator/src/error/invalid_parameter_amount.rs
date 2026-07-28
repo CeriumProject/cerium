@@ -16,11 +16,11 @@ impl From<InvalidParameterAmount> for CompilerError {
 }
 
 impl FormatError for InvalidParameterAmount {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Invocation Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!(
             "Expected {} parameters, {} were supplied.",
             self.expected, self.supplied

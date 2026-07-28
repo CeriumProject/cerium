@@ -12,11 +12,11 @@ impl From<UnexpectedEof> for CompilerError {
 }
 
 impl FormatError for UnexpectedEof {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Parsing Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from("Encountered abrupt end while parsing code.")
     }
 

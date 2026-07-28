@@ -105,7 +105,7 @@ impl<'a> Parser<'a> {
             }
             // TODO: refactor ts
             (start_range, Token::Fn) => {
-                let mut generics = match self.lexer.peek() {
+                let generics = match self.lexer.peek() {
                     Some(Ok((_, Token::LessThan))) => {
                         self.parse_generics(|parser| parser.parse_qualifier().map(|(_, q)| q))?
                             .1

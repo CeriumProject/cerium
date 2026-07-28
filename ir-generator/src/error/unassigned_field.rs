@@ -16,11 +16,11 @@ impl From<UnassignedField> for CompilerError {
 }
 
 impl FormatError for UnassignedField {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Struct Initialization Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!("Field '{}' is not initialized.", &self.field))
     }
 

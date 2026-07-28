@@ -16,11 +16,11 @@ impl From<CouldNotResolveType> for CompilerError {
 }
 
 impl FormatError for CouldNotResolveType {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Type Resolving Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         let name = &self.name.1;
         Cow::from(format!("Could not find type '{name}'."))
     }

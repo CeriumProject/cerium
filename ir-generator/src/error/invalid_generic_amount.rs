@@ -16,11 +16,11 @@ impl From<InvalidGenericAmount> for CompilerError {
 }
 
 impl FormatError for InvalidGenericAmount {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Generics Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!(
             "Expected {0} generic types. {1} were supplied.",
             self.expected, self.supplied

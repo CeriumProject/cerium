@@ -6,8 +6,8 @@ macro_rules! expect_token {
             Some(Ok((range, token))) => {
                 #[cfg(debug_assertions)]
                 println!("Error caused in line {}", line!());
-                Err(crate::error::CompilerError::UnexpectedTokenError(
-                    crate::error::UnexpectedTokenError { range, token },
+                Err($crate::error::CompilerError::UnexpectedTokenError(
+                    $crate::error::UnexpectedTokenError { range, token },
                 ))
             }
             Some(Err(e)) => Err(e),

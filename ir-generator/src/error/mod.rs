@@ -97,8 +97,8 @@ pub enum CompilerError {
 }
 
 pub trait FormatError {
-    fn error_message(&self) -> Cow<str>;
-    fn error_explanation(&self) -> Cow<str>;
+    fn error_message(&self) -> Cow<'_, str>;
+    fn error_explanation(&self) -> Cow<'_, str>;
     fn highlights(&self) -> Vec<RangeInclusive<usize>>;
     fn format(&self, src: &str) -> String {
         let highlights = self.highlights();
@@ -147,11 +147,11 @@ impl CompilerError {
 }
 
 impl FormatError for CompilerError {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         self.as_formattable().error_message()
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         self.as_formattable().error_explanation()
     }
 
@@ -164,9 +164,9 @@ impl FormatError for CompilerError {
     }
 }
 
-fn lines_within_ranges<'a, 'b>(
+fn lines_within_ranges<'a>(
     code: &'a str,
-    ranges: &'b [RangeInclusive<usize>],
+    ranges: &[RangeInclusive<usize>],
 ) -> Vec<(usize, &'a str, Vec<RangeInclusive<usize>>)> {
     let mut offset = 0;
     let mut result = Vec::new();
@@ -194,7 +194,7 @@ fn lines_within_ranges<'a, 'b>(
 
 fn highlight_lines(lines: &[(usize, &str, Vec<RangeInclusive<usize>>)]) -> String {
     lines
-        .into_iter()
+        .iter()
         .map(|(line_num, line, ranges)| {
             let highlight_width = ranges
                 .iter()

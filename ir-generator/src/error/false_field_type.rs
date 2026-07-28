@@ -18,11 +18,11 @@ impl From<FalseFieldType> for CompilerError {
 }
 
 impl FormatError for FalseFieldType {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Struct Initialization Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!(
             "Attribute '{}' has type '{}'. Tried to assign value of type '{}'.",
             &self.field.1, &self.expected, &self.actual,

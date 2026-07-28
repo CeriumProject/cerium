@@ -17,11 +17,11 @@ impl From<MismatchedBranchTypes> for CompilerError {
 }
 
 impl FormatError for MismatchedBranchTypes {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Type Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         Cow::from(format!(
             "Branches of if-statement evaluate to different types '{}' and '{}'.",
             self.if_type.1, self.else_type.1

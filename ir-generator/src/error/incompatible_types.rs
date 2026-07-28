@@ -17,11 +17,11 @@ impl From<IncompatibleTypes> for CompilerError {
 }
 
 impl FormatError for IncompatibleTypes {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Operation Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         let lhs = &self.lhs.1;
         let rhs = &self.rhs.1;
         Cow::from(format!(

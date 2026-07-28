@@ -17,11 +17,11 @@ impl From<CouldNotResolveField> for CompilerError {
 }
 
 impl FormatError for CouldNotResolveField {
-    fn error_message(&self) -> Cow<str> {
+    fn error_message(&self) -> Cow<'_, str> {
         Cow::from("Field Resolving Error")
     }
 
-    fn error_explanation(&self) -> Cow<str> {
+    fn error_explanation(&self) -> Cow<'_, str> {
         let name = &self.name.1;
         let r#type = &self.maybe_struct_type;
         Cow::from(format!(
