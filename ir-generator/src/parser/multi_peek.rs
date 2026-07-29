@@ -5,6 +5,7 @@ pub struct MultiPeek<I: Iterator> {
     peek: VecDeque<I::Item>,
 }
 
+// TODO: refactor functionally once polonius is stable
 impl<I: Iterator> MultiPeek<I> {
     pub fn new(iterator: I) -> Self {
         MultiPeek {
