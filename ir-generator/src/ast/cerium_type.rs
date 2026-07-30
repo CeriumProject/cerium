@@ -3,6 +3,22 @@ use crate::error::CompilerResult;
 use std::collections::HashMap;
 use std::fmt::{Display, Formatter};
 
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+pub struct PtrPrefix {
+    pub sized: bool,
+    // TODO: "maybe: bool"
+}
+
+impl Display for PtrPrefix {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        [self.sized.then(|| "sized ")]
+            .into_iter()
+            .flatten()
+            .map(|x| write!(f, "{x}"))
+            .collect()
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum CeriumType {
     // /// used for implicit types; will cause error if not resolved in ast optimization step
@@ -12,7 +28,7 @@ pub enum CeriumType {
     F16,
     Bool,
     Char,
-    Reference(Box<CeriumType>),
+    Reference(PtrPrefix, Box<CeriumType>),
     Function(Vec<CeriumType>, Option<Box<CeriumType>>),
     GenericFunction(Vec<Qualifier>, Vec<CeriumType>, Option<Box<CeriumType>>),
     Struct(Qualifier),
@@ -31,7 +47,7 @@ impl Display for CeriumType {
             CeriumType::F16 => write!(f, "f16"),
             CeriumType::Bool => write!(f, "bool"),
             CeriumType::Char => write!(f, "char"),
-            CeriumType::Reference(inner) => write!(f, "&{inner}"),
+            CeriumType::Reference(prefixes, inner) => write!(f, "&{prefixes}{inner}"),
             CeriumType::Function(params, result) => {
                 write!(
                     f,
@@ -87,7 +103,7 @@ impl CeriumType {
             | CeriumType::F16
             | CeriumType::Bool
             | CeriumType::Char
-            | CeriumType::Reference(_)
+            | CeriumType::Reference(_, _)
             | CeriumType::Function(_, _)
             | CeriumType::GenericFunction(_, _, _) => Ok(1),
             CeriumType::Struct(name) => match structs.get(name) {

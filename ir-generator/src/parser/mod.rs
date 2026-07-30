@@ -3,7 +3,7 @@ mod expression;
 mod macros;
 mod multi_peek;
 
-use crate::ast::{CeriumType, Qualifier, Script};
+use crate::ast::{CeriumType, PtrPrefix, Qualifier, Script};
 use crate::error::{CompilerError, CompilerResult, UnexpectedTokenError};
 use crate::lexer::Lexer;
 use crate::parser::multi_peek::{IntoMultiPeek, MultiPeek};
@@ -97,10 +97,14 @@ impl<'a> Parser<'a> {
                 Ok((range, CeriumType::Undefined(size)))
             }
             (start_range, Token::Ampersand) => {
+                let mut prefixes = PtrPrefix::default();
+                if next_matches!(self.lexer, Token::Sized) {
+                    prefixes.sized = true;
+                }
                 let (end_range, inner_type) = self.parse_type()?;
                 Ok((
                     *start_range.start()..=*end_range.end(),
-                    CeriumType::Reference(Box::new(inner_type)),
+                    CeriumType::Reference(prefixes, Box::new(inner_type)),
                 ))
             }
             // TODO: refactor ts

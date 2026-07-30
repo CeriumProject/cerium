@@ -28,7 +28,7 @@ impl Compilable for FieldAccess {
         then: &mut dyn FnMut(&Operand, &CeriumType, &mut Context) -> CompilerResult<()>,
     ) -> CompilerResult<()> {
         self.structure.1.compile(ctx, &mut |op, r#type, ctx| {
-            let CeriumType::Reference(struct_type) = r#type else {
+            let CeriumType::Reference(_, struct_type) = r#type else {
                 Err(CannotReadFieldsOnType {
                     range: self.structure.0.clone(),
                     r#type: r#type.clone(),
@@ -63,7 +63,7 @@ impl Compilable for FieldAccess {
     fn compile_into(&self, ctx: &mut Context, operand: &Operand) -> CompilerResult<CeriumType> {
         let mut result = MaybeUninit::uninit();
         self.structure.1.compile(ctx, &mut |op, r#type, ctx| {
-            let CeriumType::Reference(struct_type) = r#type else {
+            let CeriumType::Reference(_, struct_type) = r#type else {
                 Err(CannotReadFieldsOnType {
                     range: self.structure.0.clone(),
                     r#type: r#type.clone(),

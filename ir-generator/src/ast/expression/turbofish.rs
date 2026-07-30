@@ -24,7 +24,7 @@ fn map_type(original: CeriumType, map: &HashMap<&Qualifier, &CeriumType>) -> Cer
             let return_type = return_type.map(|r#type| Box::new(map_type(*r#type, map)));
             CeriumType::Function(param_types, return_type)
         }
-        CeriumType::Reference(box inner) => CeriumType::Reference(Box::new(map_type(inner, map))),
+        CeriumType::Reference(prefixes, box inner) => CeriumType::Reference(prefixes, Box::new(map_type(inner, map))),
         CeriumType::GenericFunction(_, _, _) => todo!(""),
         _ => original,
     }
@@ -34,7 +34,7 @@ fn apply_turbofish(
     generic_type: Ranged<&CeriumType>,
     generics: &Ranged<Vec<Ranged<CeriumType>>>,
 ) -> CompilerResult<CeriumType> {
-    let CeriumType::Reference(box CeriumType::GenericFunction(
+    let CeriumType::Reference(prefixes, box CeriumType::GenericFunction(
         generic_names,
         function_params,
         function_result,
@@ -61,7 +61,7 @@ fn apply_turbofish(
         .map(|name| map_type(name.clone(), &map))
         .collect::<Vec<_>>();
     let function_result = function_result.as_ref().map(|function_result| Box::new(map_type(function_result.as_ref().clone(), &map)));
-    Ok(CeriumType::Reference(Box::new(CeriumType::Function(
+    Ok(CeriumType::Reference(prefixes.clone(), Box::new(CeriumType::Function(
         function_params,
         function_result,
     ))))

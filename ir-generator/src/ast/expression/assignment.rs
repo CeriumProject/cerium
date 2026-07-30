@@ -72,7 +72,7 @@ impl Compilable for Assignment {
                         inner: (ref_range, reference),
                     } = reference.as_ref();
                     reference.compile(ctx, &mut |var_op, var_type, ctx| {
-                        let CeriumType::Reference(var_type) = var_type else {
+                        let CeriumType::Reference(_, var_type) = var_type else {
                             Err(ValueNotDereferenceable {
                                 range: ref_range.clone(),
                                 r#type: var_type.clone(),
@@ -99,7 +99,7 @@ impl Compilable for Assignment {
                             };
                             ctx.push_inst(inst!(Add, op arr_op.clone(), op idx_op.clone()));
                             self.source.1.compile(ctx, &mut |val_op, val_type, ctx| {
-                                let CeriumType::Reference(var_type) = arr_type else {
+                                let CeriumType::Reference(_, var_type) = arr_type else {
                                     Err(ValueNotDereferenceable {
                                         range: array.0.clone(),
                                         r#type: arr_type.clone(),
@@ -125,7 +125,7 @@ impl Compilable for Assignment {
                 Expression::FieldAccess(box FieldAccess { structure, field }) => structure
                     .1
                     .compile_mut(ctx, &mut |struct_op, struct_type, ctx| {
-                        let CeriumType::Reference(box CeriumType::Struct(struct_type)) =
+                        let CeriumType::Reference(_, box CeriumType::Struct(struct_type)) =
                             struct_type
                         else {
                             Err(CannotReadFieldsOnType {

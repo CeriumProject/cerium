@@ -1,0 +1,30 @@
+fn mem::HEAP: &&undefined = &nullptr;
+
+fn mem::alloc<T>(size: u16) -> &sized T {
+    let result = *mem::HEAP;
+    result = result - size - 1;
+    *mem::HEAP = result;
+    *result = size;
+    (result + 1) alias &sized T
+}
+
+fn mem::size<T>(ptr: &sized T) {
+    // (ptr alias &u16)[-1]
+    size!(ptr) // TODO: transform during ast optimization phase -> assignable
+}
+
+fn mem::copy<T>(dst: &T, src: &T, len: u16) {
+    for len downto 0 {
+        *dst = *src;
+        dst = dst + 1;
+        src = src + 1;
+    }
+}
+
+const HELLO: &sized char = &sized "Hello!\n\0";
+
+fn main() {
+    let buf = mem::alloc::<char>(sizeof char * 8);
+    mem::copy::<char>(buf, HELLO, mem::size::<char>(buf));
+    let unsized_offset: &char = buf + 3; // TODO: checked offset function
+}

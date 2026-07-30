@@ -29,6 +29,8 @@ pub enum Token {
     Ampersand, Bang, Circumflex, LessThan, GreaterThan,
     // types
     F16, I16, U16, Bool, Char, Any, Undefined,
+    // type annotations
+    Sized,
     // conversion
     As, Alias,
     // inspection

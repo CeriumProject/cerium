@@ -6,6 +6,7 @@ mod qualifier;
 
 use crate::error::CompilerResult;
 pub use cerium_type::CeriumType;
+pub use cerium_type::PtrPrefix;
 pub use definition::*;
 pub use expression::*;
 pub use qualifier::Qualifier;

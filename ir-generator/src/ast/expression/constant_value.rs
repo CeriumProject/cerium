@@ -26,7 +26,7 @@ impl ConstantValue {
         match raw_constant {
             RawConstantValue::Boolean(boolean) => Ok((boolean as u16, CeriumType::Bool)),
             RawConstantValue::Nullptr => {
-                Ok((0, CeriumType::Reference(Box::new(CeriumType::Undefined(1)))))
+                Ok((0, CeriumType::Reference(Default::default(), Box::new(CeriumType::Undefined(1)))))
             }
             RawConstantValue::Character(c) => Ok((c as u16, CeriumType::Char)),
             RawConstantValue::Number(number) if number.contains('.') => number

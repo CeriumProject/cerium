@@ -13,9 +13,11 @@ use std::mem::MaybeUninit;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Reference {
+    pub sized: Option<Ranged<()>>,
     pub inner: Ranged<Expression>,
 }
 
+// TODO: check sized
 impl Compilable for Reference {
     fn compile(
         &self,
@@ -37,7 +39,7 @@ impl Compilable for Reference {
                         range: self.inner.0.clone(),
                     })?
                 };
-                let result_type = CeriumType::Reference(Box::new(r#type.clone()));
+                let result_type = CeriumType::Reference(Default::default(), Box::new(r#type.clone()));
                 let uuid = ctx.uuid();
                 let new_op = ctx.push_var(uuid.clone(), result_type.clone());
                 ctx.push_inst(Instruction::Reference(new_op.clone(), variable.clone()));

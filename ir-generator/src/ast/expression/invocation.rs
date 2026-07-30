@@ -123,7 +123,7 @@ fn check_parameter_types(
     structs: &HashMap<Qualifier, Vec<(Qualifier, CeriumType)>>,
 ) -> CompilerResult<Option<CeriumType>> {
     match function_type {
-        (range, CeriumType::Reference(inner)) => {
+        (range, CeriumType::Reference(_, inner)) => {
             let CeriumType::Function(parameters, result) = inner.as_ref() else {
                 Err(ValueNotInvocable {
                     range,

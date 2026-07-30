@@ -55,7 +55,7 @@ impl Compilable for Dereference {
 
 fn deref_type(range: RangeInclusive<usize>, ty: &CeriumType) -> CompilerResult<CeriumType> {
     match ty {
-        CeriumType::Reference(inner) => Ok((**inner).clone()),
+        CeriumType::Reference(_, inner) => Ok((**inner).clone()),
         _ => Err(ValueNotDereferenceable {
             range,
             r#type: ty.clone(),

@@ -49,7 +49,7 @@ impl Compilable for ForDownTo {
             None => Err(CouldNotResolveVariable {
                 name: self.counter.clone(),
             })?,
-            Some(CeriumType::I16 | CeriumType::U16 | CeriumType::Reference(_)) => {}
+            Some(CeriumType::I16 | CeriumType::U16 | CeriumType::Reference(_, _)) => {}
             Some(encountered) => Err(InvalidCounterType {
                 range: self.counter.0.clone(),
                 encountered: encountered.clone(),

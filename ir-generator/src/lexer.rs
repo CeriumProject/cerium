@@ -76,6 +76,7 @@ impl<'a> Lexer<'a> {
             "alias" => Token::Alias,
             "sizeof" | "skibidi" => Token::Sizeof,
             "struct" => Token::Struct,
+            "sized" => Token::Sized,
             _ => Token::Ident(result),
         };
 

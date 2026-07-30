@@ -27,7 +27,7 @@ impl Compilable for ArrayIndexation {
         then: &mut dyn FnMut(&Operand, &CeriumType, &mut Context) -> CompilerResult<()>,
     ) -> CompilerResult<()> {
         self.array.1.compile_mut(ctx, &mut |arr_op, arr_type, ctx| {
-            let CeriumType::Reference(inner_type) = arr_type else {
+            let CeriumType::Reference(_, inner_type) = arr_type else {
                 Err(ValueNotDereferenceable {
                     range: self.array.0.clone(),
                     r#type: arr_type.clone(),
@@ -54,7 +54,7 @@ impl Compilable for ArrayIndexation {
 
     fn compile_into(&self, ctx: &mut Context, operand: &Operand) -> CompilerResult<CeriumType> {
         let array_type = self.array.1.compile_into(ctx, operand)?;
-        let CeriumType::Reference(inner_type) = array_type else {
+        let CeriumType::Reference(_, inner_type) = array_type else {
             Err(ValueNotDereferenceable {
                 range: self.array.0.clone(),
                 r#type: array_type,

@@ -39,7 +39,7 @@ impl Function {
         } else {
             CeriumType::GenericFunction(generics, parameters, return_type)
         };
-        CeriumType::Reference(Box::new(function))
+        CeriumType::Reference(Default::default(), Box::new(function))
     }
 
     // TODO: HashMap<Qualifier, CeriumType>, this is currently a hack
