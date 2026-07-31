@@ -38,8 +38,32 @@ impl Compilable for Array {
 }
 
 impl ConstCompilable for Array {
-    fn compile_const(&self, _ctx: &mut ConstContext) -> CompilerResult<(Operand, CeriumType)> {
-        todo!("can only be ref")
+    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Vec<Operand>, CeriumType)> {
+        let (ops, types) = self.elements
+            .iter()
+            .map(|(_, expression)| expression.compile_const(ctx))
+            .try_fold((Vec::new(), Vec::new()), |mut result, op_type| {
+                result.extend([op_type?]);
+                CompilerResult::<(Vec<_>, Vec<_>)>::Ok(result)
+            })?;
+        let r#type = match types.as_slice() {
+            [] => todo!("error"),
+            [former_type, rest @ ..] => {
+                let mismatches = rest
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, latter_type)| **latter_type != *former_type)
+                    .collect::<Vec<_>>();
+                if mismatches.is_empty() {
+                    former_type.clone()
+                } else {
+                    dbg!(mismatches);
+                    todo!("error")
+                }
+            }
+        };
+        let ops = ops.into_iter().flatten().collect();
+        Ok((ops, r#type))
     }
 }
 

@@ -47,9 +47,9 @@ impl Compilable for Sizeof {
 }
 
 impl ConstCompilable for Sizeof {
-    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Operand, CeriumType)> {
+    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Vec<Operand>, CeriumType)> {
         let size = ctx.sizeof(&self.r#type.1)?;
-        Ok((Operand::Constant(size as u16), CeriumType::U16))
+        Ok((vec![Operand::Constant(size as u16)], CeriumType::U16))
     }
 }
 

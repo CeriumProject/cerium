@@ -1,4 +1,4 @@
-use crate::ast::compilation::Compilable;
+use crate::ast::compilation::{Compilable, ConstCompilable, ConstContext};
 use crate::ast::compilation::context::Context;
 use crate::ast::optimize::OptimizeExpression;
 use crate::ast::{CeriumType, Expression};
@@ -34,6 +34,17 @@ impl Compilable for StringConstant {
 
     fn compile_into(&self, _ctx: &mut Context, _operand: &Operand) -> CompilerResult<CeriumType> {
         todo!()
+    }
+}
+
+impl ConstCompilable for StringConstant {
+    fn compile_const(&self, _ctx: &mut ConstContext) -> CompilerResult<(Vec<Operand>, CeriumType)> {
+        let ops = self.value
+            .1
+            .chars()
+            .map(|c| Operand::Constant(c as u16))
+            .collect::<Vec<_>>();
+        Ok((ops, CeriumType::Char))
     }
 }
 

@@ -242,7 +242,7 @@ impl Compilable for Expression {
 }
 
 impl ConstCompilable for Expression {
-    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Operand, CeriumType)> {
+    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Vec<Operand>, CeriumType)> {
         match self {
             Expression::Constant(constant) => constant.compile_const(ctx),
             Expression::Reference(reference) => reference.compile_const(ctx),

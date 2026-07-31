@@ -69,42 +69,8 @@ impl Compilable for Reference {
 }
 
 impl ConstCompilable for Reference {
-    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Operand, CeriumType)> {
+    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Vec<Operand>, CeriumType)> {
         let (ops, r#type) = match &self.inner.1 {
-            Expression::Array(box Array { elements }) => {
-                let (ops, types) = elements
-                    .iter()
-                    .map(|(_, expression)| expression.compile_const(ctx))
-                    .try_fold((Vec::new(), Vec::new()), |mut result, op_type| {
-                        result.extend([op_type?]);
-                        CompilerResult::<(Vec<_>, Vec<_>)>::Ok(result)
-                    })?;
-                let r#type = match types.as_slice() {
-                    [] => todo!("error"),
-                    [former_type, rest @ ..] => {
-                        let mismatches = rest
-                            .iter()
-                            .enumerate()
-                            .filter(|(_, latter_type)| **latter_type != *former_type)
-                            .collect::<Vec<_>>();
-                        if mismatches.is_empty() {
-                            former_type.clone()
-                        } else {
-                            dbg!(mismatches);
-                            todo!("error")
-                        }
-                    }
-                };
-                (ops, r#type)
-            }
-            Expression::StringConstant(box StringConstant { value }) => {
-                let ops = value
-                    .1
-                    .chars()
-                    .map(|c| Operand::Constant(c as u16))
-                    .collect::<Vec<_>>();
-                (ops, CeriumType::Char)
-            }
             Expression::StructInitialization(box StructInitialization { name, fields }) => {
                 let struct_fields = ctx
                     .lookup_struct(&name.1)

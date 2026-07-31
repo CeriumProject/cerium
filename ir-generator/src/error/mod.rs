@@ -99,6 +99,7 @@ pub enum CompilerError {
 pub trait FormatError {
     fn error_message(&self) -> Cow<'_, str>;
     fn error_explanation(&self) -> Cow<'_, str>;
+    // TODO: error_hint(&self) -> Option<Cow<'_, str>>;
     fn highlights(&self) -> Vec<RangeInclusive<usize>>;
     fn format(&self, src: &str) -> String {
         let highlights = self.highlights();

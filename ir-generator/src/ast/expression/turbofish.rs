@@ -102,7 +102,7 @@ impl Compilable for Turbofish {
 }
 
 impl ConstCompilable for Turbofish {
-    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Operand, CeriumType)> {
+    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Vec<Operand>, CeriumType)> {
         todo!()
     }
 }

@@ -61,13 +61,13 @@ impl Compilable for Variable {
 }
 
 impl ConstCompilable for Variable {
-    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Operand, CeriumType)> {
+    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Vec<Operand>, CeriumType)> {
         let r#type = ctx
             .lookup(&self.name.1)
             .ok_or_else(|| CouldNotResolveVariable {
                 name: self.name.clone(),
             })?;
-        Ok((Operand::Variable(self.name.1.to_string()), r#type.clone()))
+        Ok((vec![Operand::Variable(self.name.1.to_string())], r#type.clone()))
     }
 }
 

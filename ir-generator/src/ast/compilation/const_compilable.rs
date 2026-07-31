@@ -4,8 +4,7 @@ use chasm_ir::{Instruction, Operand, Section};
 use std::collections::HashMap;
 
 pub trait ConstCompilable {
-    // TODO: return Vec<Operand> instead of Operand -> Reference::compile_const becomes less bs
-    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Operand, CeriumType)>;
+    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Vec<Operand>, CeriumType)>;
 }
 
 pub struct ConstContext<'a> {

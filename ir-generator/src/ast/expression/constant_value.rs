@@ -85,9 +85,9 @@ impl Compilable for ConstantValue {
 }
 
 impl ConstCompilable for ConstantValue {
-    fn compile_const(&self, _ctx: &mut ConstContext) -> CompilerResult<(Operand, CeriumType)> {
+    fn compile_const(&self, _ctx: &mut ConstContext) -> CompilerResult<(Vec<Operand>, CeriumType)> {
         self.parse()
-            .map(|(val, r#type)| (Operand::Constant(val), r#type))
+            .map(|(val, r#type)| (vec![Operand::Constant(val)], r#type))
     }
 }
 

@@ -20,7 +20,7 @@ impl Constant {
         structs: &HashMap<Qualifier, Vec<(Qualifier, CeriumType)>>,
     ) -> CompilerResult<Vec<Section>> {
         let mut ctx = ConstContext::new(globals.clone(), structs);
-        let (op, r#type) = self.value.1.compile_const(&mut ctx)?;
+        let (ops, r#type) = self.value.1.compile_const(&mut ctx)?;
         if !r#type.is_subtype_of(&self.r#type.1, structs)? {
             Err(MismatchedAssignmentType {
                 destination: (
@@ -30,6 +30,9 @@ impl Constant {
                 source: (self.value.0.clone(), r#type),
             })?
         }
+        let Ok([op]) = <[_; 1]>::try_from(ops) else {
+            todo!("error: size of const must be 1");
+        };
         let mut sections = ctx.take_sections();
         sections.push(Section {
             name: format!("§c_{0}", self.name.1),

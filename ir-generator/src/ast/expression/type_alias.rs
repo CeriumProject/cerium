@@ -66,7 +66,7 @@ impl Compilable for TypeAlias {
 }
 
 impl ConstCompilable for TypeAlias {
-    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Operand, CeriumType)> {
+    fn compile_const(&self, ctx: &mut ConstContext) -> CompilerResult<(Vec<Operand>, CeriumType)> {
         let (op, _) = self.value.1.compile_const(ctx)?;
         Ok((op, self.r#type.1.clone()))
     }
